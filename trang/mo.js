@@ -1,7 +1,7 @@
 // Tải bản mới nhất, mở khoá trên máy này, rồi tự lên bản mới khi rảnh. Nội dung app được khoá bằng mã.
 (async()=>{const G=window.GOC||'https://raw.githubusercontent.com/nhungockd/company/main/web/',$=i=>document.getElementById(i),K='gracy-khoa',b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),say=t=>$('t').textContent=t;
 try{const old=window.GracyVoice?.lay?.();if(old){const o=JSON.parse(old);for(const k in o)if(/^gracy-/.test(k)&&localStorage[k]==null)localStorage[k]=o[k]}}catch(e){}
-try{await navigator.serviceWorker?.register('sw.js')}catch(e){}
+try{const w=navigator.serviceWorker;if(w){await w.register('sw.js');if(!w.controller)await Promise.race([new Promise(r=>w.addEventListener('controllerchange',r,{once:true})),new Promise(r=>setTimeout(r,2500))])}}catch(e){}
 let v;try{v=await(await fetch(G+'v.json',{cache:'no-store'})).json()}catch(e){say('Chưa có mạng. Bạn bật mạng rồi mở lại nhé.');addEventListener('online',()=>location.reload(),{once:true});return}
 const wash=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),derive=async p=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(wash(p)),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(v.salt),iterations:v.iter},k,256))};
 const open1=async raw=>{const d=new Uint8Array(await(await fetch(G+v.file)).arrayBuffer()),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12));return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};

@@ -11,4 +11,4 @@ Ra bản mới:
 3. `GRACY_MA=… python3 nguon/dong.py <town/dist/index.html> web`
 4. `GRACY_MA=… python3 nguon/goi.py khoa <thư mục> nguon/nguon.bin`, rồi commit và đẩy lên `main`.
 
-Web và app Android tự lấy bản mới trong khoảng 2 phút. Không ghi mã mở vào kho này.
+Web và app Android tự lấy bản mới trong khoảng 5 đến 10 phút. Không ghi mã mở vào kho này.
